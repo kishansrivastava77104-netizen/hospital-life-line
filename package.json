@@ -1,0 +1,29 @@
+{
+  "name": "lifeline-hospital-project",
+  "version": "2.2.0",
+  "description": "LifeLine - Real-time Bed & Blood Bank Availability Network across India (Localhost + Render Synced)",
+  "main": "app.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "seed": "node seed.js"
+  },
+  "keywords": [
+    "hospital",
+    "blood-bank",
+    "emergency",
+    "bed-availability",
+    "india",
+    "render"
+  ],
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.7",
+    "express": "^5.2.1",
+    "mongoose": "^9.8.0"
+  }
+}

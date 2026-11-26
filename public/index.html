@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="theme-color" content="#081116" />
+    <title>LifeLine — India Live Bed &amp; Blood Availability Network</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="root"></div>
+    <header class="top">
+      <div class="brand">
+        <span class="brandp"></span>
+        <span class="brandn">LifeLine</span>
+        <span class="brandt">India Live Emergency Network</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary" id="themeToggleBtn" title="Switch Dark / Light Theme">
+          ☀️ Light Mode
+        </button>
+        <button class="btn btn-secondary" id="requestBloodHeaderBtn">
+          🩸 Request Blood
+        </button>
+        <button class="btn btn-secondary" id="donorHeaderBtn">
+          ❤️ Register Donor
+        </button>
+        <button class="btn btn-secondary" id="adminBtn">
+          Admin Login
+        </button>
+        <div class="topbar-status">
+          <span class="live-dot"></span>
+          <span class="mono" id="clock">--:--:--</span>
+          <span class="point">.</span>
+          <span class="update" id="locStatus">GPS Ready</span>
+        </div>
+        <button class="btn btn-danger" id="sosBtn">
+          <span class="plusicon">+</span> Emergency SOS (108 / 112)
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="heroleft">
+        <p class="eyebrow">National Emergency Healthcare Grid</p>
+        <h1>
+          Find a Hospital Bed.<br />Find Blood Stock.<br />
+          <span class="gradient-text">Across India in Real-Time.</span>
+        </h1>
+        <p class="herosub">
+          Verified live ICU, Ventilator, and General bed availability across 26+ major Indian cities. Includes instant 45-min emergency bed token booking, live reserved bed tracking, distance calculation, and direct volunteer donor connect.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-pill">🏥 <span>47+ Premier Hospitals</span></div>
+          <div class="stat-pill">🩸 <span>200+ Blood Bank Units</span></div>
+          <div class="stat-pill">📍 <span>26 Major Cities</span></div>
+        </div>
+      </div>
+      <div class="herosearch">
+        <div class="field">
+          <label for="searchInput">Search hospital or area</label>
+          <input type="text" id="searchInput" placeholder="e.g. AIIMS, Lilavati, Apollo, Fortis..." />
+        </div>
+        <div class="field">
+          <label for="citySelect">Select City</label>
+          <select id="citySelect">
+            <option value="All Cities">All Cities (Pan-India)</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Gurugram">Gurugram</option>
+            <option value="Noida">Noida</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Navi Mumbai">Navi Mumbai</option>
+            <option value="Pune">Pune</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Ahmedabad">Ahmedabad</option>
+            <option value="Lucknow">Lucknow</option>
+            <option value="Jaipur">Jaipur</option>
+            <option value="Chandigarh">Chandigarh</option>
+            <option value="Nagpur">Nagpur</option>
+            <option value="Indore">Indore</option>
+            <option value="Bhopal">Bhopal</option>
+            <option value="Patna">Patna</option>
+            <option value="Kochi">Kochi</option>
+            <option value="Bhubaneswar">Bhubaneswar</option>
+            <option value="Guwahati">Guwahati</option>
+            <option value="Coimbatore">Coimbatore</option>
+            <option value="Surat">Surat</option>
+            <option value="Visakhapatnam">Visakhapatnam</option>
+            <option value="Varanasi">Varanasi</option>
+            <option value="Kanpur">Kanpur</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bedselect">Need Bed Type</label>
+          <select id="bedselect">
+            <option value="">Any Bed Type</option>
+            <option value="General">General Ward</option>
+            <option value="ICU">ICU with Monitor</option>
+            <option value="Ventilator">Ventilator Bed (Critical)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bloodselect">Filter Blood Group</label>
+          <select id="bloodselect">
+            <option value="">All Blood Groups</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>O+</option>
+            <option>O-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+          </select>
+        </div>
+        <div class="search-actions">
+          <button class="search-btn" id="searchbtn">🔍 Search Availability</button>
+          <button class="geo-btn" id="geoSortBtn" title="Sort hospitals by proximity to your current location">📍 Sort Nearest to Me</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="board-wrap">
+      <!-- Section: Hospitals & Beds -->
+      <div class="board-header">
+        <div>
+          <h2>
+            Hospital Bed Availability
+            <span class="mono count-tag" id="hospCount">Loading...</span>
+          </h2>
+          <p class="section-subtext">Click "Reserve Bed" to generate a 45-minute guaranteed hold token during patient transit.</p>
+        </div>
+        <div class="legend">
+          <span><i class="dot ok"></i> Available</span>
+          <span><i class="dot low"></i> Limited</span>
+          <span><i class="dot crit"></i> Full</span>
+        </div>
+      </div>
+      <div class="hospital-grid" id="hospitalGrid"></div>
+
+      <!-- Section: Reserved Beds & Active Tokens -->
+      <div class="board-header" style="margin-top: 48px;">
+        <div>
+          <h2>
+            Reserved Beds &amp; Active Hold Tokens
+            <span class="mono count-tag" id="bookingCount">0 reserved</span>
+          </h2>
+          <p class="section-subtext">Live list of patients with active or recent 45-minute bed reservations. Delete a reservation to release or clear it.</p>
+        </div>
+      </div>
+      <div class="bookings-grid" id="bookingsGrid"></div>
+
+      <!-- Section: Blood Bank Stock -->
+      <div class="board-header board-header-blood" style="margin-top: 48px;">
+        <div>
+          <h2>
+            Live Blood Bank Units
+            <span class="mono count-tag" id="unitsCount">— units total</span>
+          </h2>
+          <p class="section-subtext">Verified real-time stock levels across regional blood banks.</p>
+        </div>
+        <div class="legend">
+          <span><i class="dot ok"></i> Adequate (&ge;10)</span>
+          <span><i class="dot low"></i> Low (1-9)</span>
+          <span><i class="dot crit"></i> Critical (0)</span>
+        </div>
+      </div>
+      <div class="blood-board" id="bloodBoard"></div>
+
+      <!-- Section: Active Emergency Blood Requests -->
+      <div class="board-header" style="margin-top: 48px;">
+        <div>
+          <h2>
+            Active Emergency Blood Requests
+            <span class="mono count-tag" id="reqCount">0 active</span>
+          </h2>
+          <p class="section-subtext">Immediate patient requirements broadcasted by attendants.</p>
+        </div>
+        <button class="btn btn-secondary" id="openReqModalBtn">+ Post Blood Request</button>
+      </div>
+      <div class="requests-grid" id="requestsGrid"></div>
+
+      <!-- Section: Registered Voluntary Donors -->
+      <div class="board-header" style="margin-top: 48px;">
+        <div>
+          <h2>
+            Verified Volunteer Blood Donors
+            <span class="mono count-tag" id="donorCount">0 donors</span>
+          </h2>
+          <p class="section-subtext">Contact verified volunteers ready to donate in your area.</p>
+        </div>
+        <button class="btn btn-secondary" id="openDonorModalBtn">+ Join as Donor</button>
+      </div>
+      <div class="donors-grid" id="donorsGrid"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <p><strong>LifeLine Emergency Grid India</strong> — Connecting patients with hospitals, beds, and blood banks seamlessly.</p>
+        <p class="footer-notice">
+          Emergency Helplines: National Emergency: <strong>112</strong> | Ambulance: <strong>108</strong> | Blood Bank Helpline: <strong>1910</strong>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Emergency SOS Modal -->
+    <div class="modal-backdrop" id="sosModal">
+      <div class="modal">
+        <h3>🚨 Emergency SOS Dispatch</h3>
+        <p class="modal-sub">Tap below to dial directly on mobile or copy emergency number on desktop:</p>
+        <div class="sos-actions">
+          <a href="tel:108" onclick="triggerEmergencyCall(event, '108', 'Ambulance Helpline')" class="btn btn-danger btn-large sos-call-btn">
+            📞 Call 108 (Ambulance)
+          </a>
+          <a href="tel:112" onclick="triggerEmergencyCall(event, '112', 'National Emergency')" class="btn btn-secondary btn-large sos-call-btn">
+            📞 Call 112 (National Emergency)
+          </a>
+        </div>
+        <div id="sosFeedback" class="sos-feedback hidden"></div>
+        <p class="help-text">Your GPS coordinates will be requested to direct the nearest available ambulance.</p>
+        <button class="btn-close" id="closeSos">Dismiss</button>
+      </div>
+    </div>
+
+    <!-- Bed Reservation Modal -->
+    <div class="modal-backdrop" id="bookingModal">
+      <div class="modal modal-wide">
+        <h3>🏥 Emergency 45-Minute Bed Hold</h3>
+        <p id="bookingHospitalDetails" class="booking-hosp-info"></p>
+        <form id="bedBookingForm">
+          <div class="form-row">
+            <div class="field">
+              <label>Patient Full Name *</label>
+              <input type="text" id="bookPatientName" placeholder="e.g. Ramesh Kumar" required />
+            </div>
+            <div class="field">
+              <label>Patient Age</label>
+              <input type="number" id="bookPatientAge" placeholder="e.g. 45" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Attendant / Contact Phone *</label>
+              <input type="tel" id="bookContactPhone" placeholder="+91-XXXXXXXXXX" required />
+            </div>
+            <div class="field">
+              <label>Bed Category *</label>
+              <select id="bookBedType" required>
+                <option value="General">General Bed</option>
+                <option value="ICU">ICU Bed</option>
+                <option value="Ventilator">Ventilator Bed</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary" id="confirmBookingBtn">Generate Hold Token</button>
+            <button type="button" class="btn btn-secondary" id="closeBooking">Cancel</button>
+          </div>
+        </form>
+        <div id="bookingResult" class="hidden booking-receipt"></div>
+      </div>
+    </div>
+
+    <!-- Blood Request Modal -->
+    <div class="modal-backdrop" id="bloodReqModal">
+      <div class="modal">
+        <h3>🩸 Post Emergency Blood Request</h3>
+        <form id="bloodReqForm">
+          <div class="field">
+            <label>Patient Name *</label>
+            <input type="text" id="reqPatientName" placeholder="Patient name" required />
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Blood Group *</label>
+              <select id="reqBloodGroup" required>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Units Needed *</label>
+              <input type="number" id="reqUnitsNeeded" min="1" max="10" value="1" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>City *</label>
+              <input type="text" id="reqCity" placeholder="City name" required />
+            </div>
+            <div class="field">
+              <label>Hospital Name *</label>
+              <input type="text" id="reqHospital" placeholder="Hospital name" required />
+            </div>
+          </div>
+          <div class="field">
+            <label>Attendant Contact Phone *</label>
+            <input type="tel" id="reqPhone" placeholder="+91-XXXXXXXXXX" required />
+          </div>
+          <div class="field">
+            <label>Urgency Level</label>
+            <select id="reqUrgency">
+              <option>Immediate (Within 2 Hours)</option>
+              <option selected>Urgent</option>
+              <option>Within 24 Hours</option>
+            </select>
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary">Broadcast Request</button>
+            <button type="button" class="btn btn-secondary" id="closeBloodReq">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Register Donor Modal -->
+    <div class="modal-backdrop" id="donorModal">
+      <div class="modal">
+        <h3>❤️ Register as Volunteer Donor</h3>
+        <form id="donorForm">
+          <div class="field">
+            <label>Your Name *</label>
+            <input type="text" id="donorName" placeholder="Full name" required />
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Blood Group *</label>
+              <select id="donorBloodGroup" required>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>City *</label>
+              <input type="text" id="donorCity" placeholder="City name" required />
+            </div>
+          </div>
+          <div class="field">
+            <label>Phone Number (WhatsApp preferred) *</label>
+            <input type="tel" id="donorPhone" placeholder="+91-XXXXXXXXXX" required />
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary">Register as Donor</button>
+            <button type="button" class="btn btn-secondary" id="closeDonorModal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div class="modal-backdrop" id="adminModal">
+      <div class="modal modal-wide">
+        <h3>Admin &amp; Hospital Management</h3>
+
+        <div id="loginSection">
+          <p class="admin-help">Authorized personnel only: update bed numbers, add new hospitals, or adjust blood units.</p>
+          <input
+            type="password"
+            id="adminPassword"
+            placeholder="Enter admin password (Default: admin123)"
+          />
+          <p id="loginError" class="error-text">Incorrect admin password</p>
+          <button class="btn btn-primary" id="loginBtn" style="width: 100%; margin-top: 8px;">Login to Portal</button>
+        </div>
+
+        <div id="adminPortal" class="hidden">
+          <div class="admin-tabs">
+            <button class="tab-btn active" id="tabUpdateBeds">Update Bed Count</button>
+            <button class="tab-btn" id="tabAddHosp">Add Hospital</button>
+          </div>
+
+          <div id="tabContentUpdate" class="tab-panel">
+            <h4>Update Existing Hospital Beds</h4>
+            <select id="hospitalPicker"></select>
+            <select id="bedTypePicker">
+              <option value="General">General</option>
+              <option value="ICU">ICU</option>
+              <option value="Ventilator">Ventilator</option>
+            </select>
+            <input
+              type="number"
+              id="newBedCount"
+              placeholder="New available bed count"
+            />
+            <button class="btn btn-primary" id="updateBedBtn" style="width: 100%;">Update Beds</button>
+          </div>
+
+          <div id="tabContentAdd" class="tab-panel hidden">
+            <h4>Add New Hospital to Network</h4>
+            <input type="text" id="newHospitalName" placeholder="Hospital Name (e.g. Care Hospital)" />
+            <input type="text" id="newHospitalArea" placeholder="Area / Landmark" />
+            <input type="text" id="newHospitalCity" placeholder="City" />
+            <input type="text" id="newHospitalPhone" placeholder="Emergency Desk Phone" />
+            
+            <label class="bed-update-label">General Beds (Available / Total)</label>
+            <div class="form-row">
+              <input type="number" id="newGeneralAvail" placeholder="Available" />
+              <input type="number" id="newGeneralTotal" placeholder="Total" />
+            </div>
+
+            <label class="bed-update-label">ICU Beds (Available / Total)</label>
+            <div class="form-row">
+              <input type="number" id="newICUAvail" placeholder="Available" />
+              <input type="number" id="newICUTotal" placeholder="Total" />
+            </div>
+
+            <label class="bed-update-label">Ventilator Beds (Available / Total)</label>
+            <div class="form-row">
+              <input type="number" id="newVentAvail" placeholder="Available" />
+              <input type="number" id="newVentTotal" placeholder="Total" />
+            </div>
+
+            <button class="btn btn-primary" id="addHospitalBtn" style="width: 100%; margin-top: 10px;">Add Hospital</button>
+          </div>
+        </div>
+
+        <button class="btn-close" id="closeAdmin" style="margin-top: 16px;">Close</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
