@@ -24,3 +24,9 @@ Taaki jo bhi aap **Localhost** par add, reserve, ya delete karein woh **Render**
    - **Start Command:** `npm start`
 3. **Environment Variables** mein exact wahi `MONGODB_URI` add karein jo aapne `.env` file mein daala hai.
 4. Deploy hone ke baad dono jagah 100% live sync rahega!
+
+## Data save nahi ho raha?
+1. Localhost par `http://localhost:3000/api/health` aur Render URL par `/api/health` kholein.
+2. `"status":"OK"` aur database name dikhna chahiye. `503` ya `"database":"disconnected"` aaye to MongoDB connection fail ho raha hai.
+3. Local `.env` aur Render Dashboard ke **Environment Variables** mein same, valid Atlas `MONGODB_URI` set karein. Render ko Atlas network access bhi allow hona chahiye. Environment variable badal ke local server restart karein ya Render ko redeploy karein.
+4. `MONGODB_URI` na hone par localhost local MongoDB (`127.0.0.1`) use karta hai; yeh Render ke saath data share nahi karta.

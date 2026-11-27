@@ -1,33 +1,49 @@
 require("dotenv").config();
 const mongoose = require("mongoose");
 
-let isConnected = false;
+let connectionPromise = null;
 
 const connectDB = async () => {
-  if (isConnected && mongoose.connection.readyState === 1) {
-    return;
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
   }
 
-  const isCloudURI = Boolean(process.env.MONGODB_URI && process.env.MONGODB_URI.trim() !== "");
+  if (connectionPromise) {
+    return connectionPromise;
+  }
+
+  const rawURI = process.env.MONGODB_URI ? process.env.MONGODB_URI.trim() : "";
+  const isCloudURI = Boolean(rawURI);
   const mongoURI = isCloudURI
-    ? process.env.MONGODB_URI.trim()
+    ? rawURI
     : "mongodb://127.0.0.1:27017/hospitalmanagement";
 
-  try {
-    const db = await mongoose.connect(mongoURI, {
-      serverSelectionTimeoutMS: 10000,
-    });
-    isConnected = db.connections[0].readyState === 1;
-    const dbName = db.connections[0].name;
+  connectionPromise = mongoose
+    .connect(mongoURI, {
+      serverSelectionTimeoutMS: 15000,
+    })
+    .then((db) => {
+      const conn = db.connection || mongoose.connection;
+      const dbName = conn.name || "hospitalmanagement";
 
-    if (isCloudURI) {
-      console.log(`✅ [DB SYNCED] Connected to MongoDB Atlas (Database: "${dbName}") — Localhost & Render share the same live data!`);
-    } else {
-      console.log(`⚠️ [LOCAL DB ONLY] Connected to Local MongoDB (${mongoURI}). To sync with Render, create a .env file with your MongoDB Atlas MONGODB_URI.`);
-    }
-  } catch (error) {
-    console.error("❌ MongoDB connection error:", error.message);
-  }
+      if (isCloudURI) {
+        console.log(
+          `✅ [DB SYNCED] Connected to MongoDB Atlas (Database: "${dbName}") — Localhost & Render share the same live data!`
+        );
+      } else {
+        console.log(
+          `⚠️ [LOCAL DB ONLY] Connected to Local MongoDB (${mongoURI}). To sync with Render, set MONGODB_URI to MongoDB Atlas.`
+        );
+      }
+      return conn;
+    })
+    .catch((err) => {
+      connectionPromise = null;
+      console.error("❌ MongoDB connection error:", err.message);
+      throw err;
+    });
+
+  return connectionPromise;
 };
 
 module.exports = connectDB;
